@@ -1,0 +1,19 @@
+[project]
+name = "ebike-dashboard"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "esda==2.10.0",
+    "geopandas==1.1.4",
+    "libpysal==4.15.0",
+    "numpy==2.5.1",
+    "pandas==3.0.5",
+    "plotly==6.9.0",
+    "pyogrio==0.13.0",
+    "requests==2.34.2",
+    "scikit-learn==1.9.0",
+    "scipy==1.18.1",
+    "shapely==2.1.2",
+    "statsmodels==0.14.6",
+    "streamlit==1.60.0",
+]

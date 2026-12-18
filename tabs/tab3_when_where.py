@@ -409,15 +409,16 @@ else:
                     if map1_mode == "All modes"
                     else f"1. {map1_mode} Crashes per Tract"
                 )
-                st.plotly_chart(
-                    choropleth(
-                        map1_col,
-                        map1_title,
-                        "Crashes", n_matched,
-                        hotspot_df=hs_for_map,
-                    ),
-                    width="stretch",
-                )
+                if st.checkbox("Load interactive map of crash counts", value=False):
+                    st.plotly_chart(
+                        choropleth(
+                            map1_col,
+                            map1_title,
+                            "Crashes", n_matched,
+                            hotspot_df=hs_for_map,
+                        ),
+                        width="stretch",
+                    )
                 st.caption(
                     (f"Raw {map1_mode} crash count per tract." if map1_mode != "All modes"
                      else "Raw crash count per tract, all three modes combined.")
@@ -477,16 +478,17 @@ else:
                     # rank instead guarantees the color spread is visible across the whole
                     # state; the actual rate is still shown on hover.
                     tract_geo["RATE_PCTL"] = tract_geo["RATE_PER_100K_POP"].rank(pct=True) * 100
-                    st.plotly_chart(
-                        choropleth(
-                            "RATE_PCTL",
-                            f"2. {rate_mode} Crashes per 100,000 Residents (percentile rank)",
-                            "Percentile", n_matched, colorscale="Reds",
-                            zmin=0, zmax=100,
-                            customdata_col="RATE_PER_100K_POP", hover_label=f"{rate_mode}/100k pop",
-                        ),
-                        width="stretch",
-                    )
+                    if st.checkbox("Load interactive map of crashes per 100,000 residents", value=False):
+                        st.plotly_chart(
+                            choropleth(
+                                "RATE_PCTL",
+                                f"2. {rate_mode} Crashes per 100,000 Residents (percentile rank)",
+                                "Percentile", n_matched, colorscale="Reds",
+                                zmin=0, zmax=100,
+                                customdata_col="RATE_PER_100K_POP", hover_label=f"{rate_mode}/100k pop",
+                            ),
+                            width="stretch",
+                        )
                     st.caption(
                         f"**Crash rate = (Number of {rate_mode} crashes ÷ Population) × 100,000.** "
                         f"That number is a *scaled rate for comparing tracts*, not the actual crash "
@@ -541,14 +543,15 @@ else:
                     tract_geo[f"{rate_mode}_ALLMODES"] / tract_geo["TOTAL_MICRO_ALLMODES"] * 100,
                     np.nan,
                 )
-                st.plotly_chart(
-                    choropleth(
-                        "MODE_SHARE_OF_MICRO",
-                        f"3. {rate_mode} Share of All Micromobility Crashes per Tract (%)",
-                        f"% {rate_mode}", n_matched_allmodes, colorscale="Purples",
-                    ),
-                    width="stretch",
-                )
+                if st.checkbox("Load interactive map of mode share", value=False):
+                    st.plotly_chart(
+                        choropleth(
+                            "MODE_SHARE_OF_MICRO",
+                            f"3. {rate_mode} Share of All Micromobility Crashes per Tract (%)",
+                            f"% {rate_mode}", n_matched_allmodes, colorscale="Purples",
+                        ),
+                        width="stretch",
+                    )
                 st.caption(
                     f"{rate_mode} crashes \u00f7 (bicycle + e-bike + e-scooter crashes) in that "
                     f"tract, as a %. This always compares against **all three modes**, regardless "
@@ -802,7 +805,8 @@ else:
                     title=f"4. {rate_mode} Statistically Significant Hot/Cold Spots (Getis-Ord Gi*)",
                 )
                 fig.update_layout(margin=dict(l=0, r=0, t=70, b=0))
-                st.plotly_chart(fig, width="stretch")
+                if st.checkbox("Load interactive map of hot and cold spots", value=False):
+                    st.plotly_chart(fig, width="stretch")
                 legend_html = " &nbsp;&nbsp; ".join(
                     f'<span style="color:{bucket_colors[b]}">\u25a0</span> {b}'
                     for b in bucket_order if (tract_geo["GI_BUCKET"] == b).any()
@@ -1011,7 +1015,8 @@ else:
                         title=f"5. {rate_mode} Empirical Bayes Estimate by Tract (percentile rank)",
                     )
                     fig.update_layout(margin=dict(l=0, r=0, t=70, b=0))
-                    st.plotly_chart(fig, width="stretch")
+                    if st.checkbox("Load interactive map of empirical Bayes estimates", value=False):
+                        st.plotly_chart(fig, width="stretch")
                     st.caption(
                         "Colored by **EB estimate percentile** across tracts (0–100). Hover any tract "
                         "for the actual EB estimate, observed count, SPF prediction, excess, and population."

@@ -10,6 +10,7 @@ Crash CSVs are loaded from the private GitHub repo
 secrets. Local CSV files are used automatically when present (dev).
 """
 
+import base64
 import glob
 import io
 import os
@@ -726,10 +727,30 @@ section[data-testid="stSidebar"] [data-baseweb="select"] *:not([data-baseweb="ta
 }
 
 
+.dashboard-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 14px 14px 0 0;
+    padding: 13px clamp(12px, 3%, 26px);
+    gap: 5%;
+}
+.dashboard-logos .uf-mark {
+    width: min(38%, 228px);
+    aspect-ratio: 4.6;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+.dashboard-logos img { display: block; height: auto; }
+.dashboard-logos .uf-mark img { width: 100%; }
+.dashboard-logos .lab-mark { width: min(57%, 324px); }
+
 .dash-header {
     padding: 1.1rem 1.6rem;
     background: linear-gradient(120deg, #12172b 0%, #1e2a5e 60%, #2b3f8c 100%);
-    border-radius: 14px;
+    border-radius: 0 0 14px 14px;
     margin-bottom: 1.4rem;
     box-shadow: 0 4px 18px rgba(20, 30, 70, 0.18);
 }
@@ -1142,15 +1163,23 @@ def render_pipeline_figures(tab_key):
 # ============================================================================
 # HEADER
 # ============================================================================
-st.markdown(
-    """
+def _brand_image(filename, mime):
+    with open(os.path.join(_HERE, "assets", filename), "rb") as logo:
+        return f"data:image/{mime};base64," + base64.b64encode(logo.read()).decode("ascii")
+
+
+st.html(
+    f"""
+    <div class="dashboard-logos">
+        <div class="uf-mark"><img src="{_brand_image('uf.png', 'png')}" alt="University of Florida"></div>
+        <img class="lab-mark" src="{_brand_image('lab.jpeg', 'jpeg')}" alt="Just and Green Transportation Lab">
+    </div>
     <div class="dash-header">
         <h1>\U0001F6B2 Active-Mode Crash Dashboard</h1>
         <p>Bicycle &bull; E-Bike &bull; E-Scooter crashes in Florida &mdash;
         Just &amp; Green Transportation Lab, University of Florida</p>
     </div>
-    """,
-    unsafe_allow_html=True,
+    """
 )
 
 # ============================================================================

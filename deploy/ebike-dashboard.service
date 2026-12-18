@@ -1,0 +1,27 @@
+[Unit]
+Description=Florida active-mode crash dashboard
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=ebike-dashboard
+Group=ebike-dashboard
+WorkingDirectory=/opt/ebike/app
+StateDirectory=ebike-dashboard
+StateDirectoryMode=0700
+Environment=HOME=/var/lib/ebike-dashboard
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHON=/opt/ebike/venv/bin/python
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/ebike/app/run-private.sh
+Restart=always
+RestartSec=10
+UMask=0077
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

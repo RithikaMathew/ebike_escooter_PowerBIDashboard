@@ -4,7 +4,9 @@ Interactive Streamlit dashboard for exploring bicycle, e-bike, and e-scooter ("a
 
 **Just & Green Transportation Lab, University of Florida.**
 
-Live deployment: https://ebikeescooterpowerbidashboard-dpdpqduho5p45wyrmpenmq.streamlit.app/
+Public laptop deployment — [View or host the dashboard](START-HERE.md)
+
+Separate Streamlit Community Cloud deployment — https://ebikeescooterpowerbidashboard-dpdpqduho5p45wyrmpenmq.streamlit.app/
 
 ---
 
@@ -19,7 +21,7 @@ Live deployment: https://ebikeescooterpowerbidashboard-dpdpqduho5p45wyrmpenmq.st
 ├── build_census_tracts.py                              # Builds census tract GeoJSON
 ├── eda_analysis_combined_BicycleSeparate (2).py        # Main EDA pipeline
 ├── census_tracts.geojson                               # Florida census tract polygons (optional)
-├── requirements.txt
+├── pyproject.toml, uv.lock
 ├── tabs/
 │   ├── tab0_about.py
 │   ├── tab1_overview.py
@@ -83,13 +85,7 @@ python3 "eda_analysis_combined_BicycleSeparate (2).py"
 
 ### Locally (laptop)
 
-```bash
-python3 -m venv venv
-source venv/bin/activate       # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-`requirements.txt` includes Streamlit, Plotly, `requests`, and spatial dependencies: `geopandas`, `shapely`, `libpysal`, `esda`, `statsmodels`, `scipy`, `scikit-learn`.
+Follow [the quick start](START-HERE.md) to install Git and uv. From the project folder run `uv run --locked local.py`. Python 3.13 and the dashboard dependencies are managed by uv.
 
 ---
 
@@ -137,7 +133,7 @@ Also optional locally: `census_tracts.geojson` (tract maps) and `results/figures
 ## Running the Dashboard
 
 ```bash
-streamlit run app.py
+uv run --locked local.py
 ```
 
 The dashboard degrades gracefully — tabs and sections that depend on missing optional files are skipped automatically.
@@ -179,3 +175,8 @@ The dashboard degrades gracefully — tabs and sections that depend on missing o
 - The sidebar **All / KSI / Fatal** preset buttons filter every tab simultaneously.
 - Crash data covers **January 1, 2014 through 2026** (confirm exact end date with FLHSMV before citing in a report). E-Bike/E-Scooter counts are a **floor** — crashes whose narratives never mention an e-bike/e-scooter keyword were never in the candidate pool.
 - Relative crash risk by Strava cycling volume is pending external data (`strava_county_volume.csv`); the pipeline section runs automatically once that file is present.
+
+## Public laptop hosting
+
+Follow [the quick start](START-HERE.md) and share the direct Funnel URL printed by your laptop.
+See the [administrator guide](deploy/laptops.md) for host permissions. The [dedicated VM guide](deploy/README.md) is optional.
