@@ -10,7 +10,13 @@ main{max-width:38rem;margin:20vh auto;padding:2rem;border-top:5px solid #e96827;
 small{color:#167244;font-weight:700}h1{line-height:1.15;font-size:clamp(1.6rem,5vw,2.4rem)}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
 button{font:inherit;border:0;border-radius:6px;background:#163971;color:white;padding:.5rem 1rem;cursor:pointer}
+#direct{display:none}
+@media(max-width:800px),(pointer:coarse){
+#direct[href]{display:block;position:fixed;top:0;left:0;right:0;background:#142c58;color:white;text-align:center;font:600 14px/40px system-ui}
+iframe{top:40px;height:calc(100% - 40px);height:calc(100dvh - 40px)}
+}
 </style>
+<a id="direct">Open dashboard directly ↗</a>
 <main>
 <small>JUST &amp; GREEN TRANSPORTATION LAB · UNIVERSITY OF FLORIDA</small>
 <h1>Florida Active-Mode Crash Dashboard</h1>
@@ -25,7 +31,7 @@ let active, timer, busy=false, misses=0;
 function reachable(host) {
   return new Promise(resolve => {
     const img=new Image();
-    const limit=setTimeout(()=>finish(false),8000);
+    const limit=setTimeout(()=>finish(false),20000);
     function finish(ok){clearTimeout(limit);img.onload=img.onerror=null;resolve(ok)}
     img.onload=()=>finish(true);
     img.onerror=()=>finish(false);
@@ -47,13 +53,16 @@ async function check(){
     document.querySelector("iframe")?.remove();
     active=next; misses=0;
     panel.hidden=!!next;
+    const direct=document.getElementById("direct");
     if(next){
+      direct.href=next+"/";
       const frame=document.createElement("iframe");
       frame.title="Florida crash dashboard";
       frame.allow="fullscreen";
       frame.src=next+"/?embed=true";
       document.body.append(frame);
     } else {
+      direct.removeAttribute("href");
       message.textContent="No dashboard host is reachable. This page will retry automatically.";
       retry.hidden=false;
     }
