@@ -8,71 +8,13 @@
 body{margin:0;font:17px/1.5 system-ui;color:#142c58;background:#f5f8fc}
 main{max-width:38rem;margin:20vh auto;padding:2rem;border-top:5px solid #e96827;background:white}
 small{color:#167244;font-weight:700}h1{line-height:1.15;font-size:clamp(1.6rem,5vw,2.4rem)}
-iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
-button{font:inherit;border:0;border-radius:6px;background:#163971;color:white;padding:.5rem 1rem;cursor:pointer}
-#direct{display:none}
-@media(max-width:800px),(pointer:coarse){
-#direct[href]{display:block;position:fixed;top:0;left:0;right:0;background:#142c58;color:white;text-align:center;font:600 14px/40px system-ui}
-iframe{top:40px;height:calc(100% - 40px);height:calc(100dvh - 40px)}
-}
+a{display:inline-block;border-radius:6px;background:#163971;color:white;padding:.65rem 1.1rem;text-decoration:none;font-weight:600}
+a:hover,a:focus{background:#235298}
 </style>
-<a id="direct">Open dashboard directly ↗</a>
 <main>
 <small>JUST &amp; GREEN TRANSPORTATION LAB · UNIVERSITY OF FLORIDA</small>
 <h1>Florida Active-Mode Crash Dashboard</h1>
-<p role="status">Connecting to the dashboard…</p>
-<button hidden>Retry now</button>
-<noscript>Enable JavaScript to view the dashboard.</noscript>
+<a href="https://ebike-student.tail130b41.ts.net/">Open the dashboard ↗</a>
+<p>This link works while the original Mac is hosting. If another laptop is hosting, use the link sent by that host.</p>
 </main>
-<script>
-const hosts = ["ebike-student", "ebike-professor"].map(name => "https://" + name + ".tail130b41.ts.net");
-const panel=document.querySelector("main"), message=document.querySelector("p"), retry=document.querySelector("button");
-let active, timer, busy=false, misses=0;
-function reachable(host) {
-  return new Promise(resolve => {
-    const img=new Image();
-    const limit=setTimeout(()=>finish(false),20000);
-    function finish(ok){clearTimeout(limit);img.onload=img.onerror=null;resolve(ok)}
-    img.onload=()=>finish(true);
-    img.onerror=()=>finish(false);
-    img.src=host+"/favicon.png?check="+Date.now();
-  });
-}
-async function check(){
-  if(busy)return;
-  busy=true;
-  clearTimeout(timer);
-  retry.disabled=true;
-  try {
-    if(active && await reachable(active)){misses=0;return}
-    if(active && ++misses<2)return;
-    const next=await Promise.any(hosts.filter(h=>h!==active).map(async h=>{
-      if(await reachable(h))return h;
-      throw Error("Unavailable");
-    })).catch(()=>null);
-    document.querySelector("iframe")?.remove();
-    active=next; misses=0;
-    panel.hidden=!!next;
-    const direct=document.getElementById("direct");
-    if(next){
-      direct.href=next+"/";
-      const frame=document.createElement("iframe");
-      frame.title="Florida crash dashboard";
-      frame.allow="fullscreen";
-      frame.src=next+"/?embed=true";
-      document.body.append(frame);
-    } else {
-      direct.removeAttribute("href");
-      message.textContent="No dashboard host is reachable. This page will retry automatically.";
-      retry.hidden=false;
-    }
-  } finally {
-    busy=false;retry.disabled=false;
-    timer=setTimeout(check,misses?3000:20000);
-  }
-}
-retry.onclick=check;
-window.addEventListener("online",check);
-check();
-</script>
 </html>
